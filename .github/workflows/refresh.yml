@@ -1,0 +1,45 @@
+name: Refresh catalog
+
+on:
+  schedule:
+    - cron: "17 3 2 * *"   # 2nd of each month, 03:17 UTC (~4pm NZ)
+  workflow_dispatch:        # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download source data
+        run: |
+          mkdir -p /tmp/data
+          curl -fsSL -o /tmp/data/dubs.json https://raw.githubusercontent.com/MAL-Dubs/MAL-Dubs/main/data/dubInfo.json
+          curl -fsSL -o /tmp/data/aod.json https://github.com/manami-project/anime-offline-database/releases/latest/download/anime-offline-database-minified.json
+
+      - name: Build
+        run: |
+          python3 -I build.py /tmp/data /tmp/out | tee /tmp/build.log
+          count=$(grep -oE '^[0-9]+' /tmp/build.log)
+          if [ "$count" -lt 500 ]; then
+            echo "Only $count titles - source data looks broken, not publishing."; exit 1
+          fi
+
+      - name: Replace catalog files
+        run: |
+          rm -rf catalog manifest.json index.html list.json
+          cp -r /tmp/out/catalog /tmp/out/manifest.json /tmp/out/index.html /tmp/out/list.json /tmp/out/.nojekyll .
+
+      - name: Commit if changed
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Monthly catalog refresh: $(head -1 /tmp/build.log | cut -d';' -f1)"
+            git push
+          fi
