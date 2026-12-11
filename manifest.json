@@ -1,0 +1,46 @@
+{
+ "id": "nz.woodsylink.e-dub",
+ "version": "1.0.0",
+ "name": "Ecchi Anime \u00b7 English Dub",
+ "description": "723 ecchi anime with English dubs (TV, movies, OVA/ONA, hentai). Built from anime-offline-database tags and the MAL-Dubs list. Includes hentai. Needs the Anime Kitsu addon for detail pages.",
+ "resources": [
+  "catalog"
+ ],
+ "types": [
+  "anime",
+  "series",
+  "movie"
+ ],
+ "idPrefixes": [
+  "kitsu"
+ ],
+ "catalogs": [
+  {
+   "type": "anime",
+   "id": "e-dub",
+   "name": "Ecchi \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "Hentai",
+      "OVA-ONA"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  }
+ ],
+ "behaviorHints": {
+  "configurable": false,
+  "adult": true
+ }
+}
