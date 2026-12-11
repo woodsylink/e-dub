@@ -31,7 +31,7 @@ jobs:
       - name: Replace catalog files
         run: |
           rm -rf catalog manifest.json index.html list.json
-          cp -r /tmp/out/catalog /tmp/out/manifest.json /tmp/out/index.html /tmp/out/list.json /tmp/out/.nojekyll .
+          cp -r /tmp/out/. .
 
       - name: Commit if changed
         run: |

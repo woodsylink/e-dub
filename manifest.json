@@ -1,8 +1,8 @@
 {
  "id": "nz.woodsylink.e-dub",
- "version": "1.0.0",
- "name": "Ecchi Anime \u00b7 English Dub",
- "description": "723 ecchi anime with English dubs (TV, movies, OVA/ONA, hentai). Built from anime-offline-database tags and the MAL-Dubs list. Includes hentai. Needs the Anime Kitsu addon for detail pages.",
+ "version": "1.1.0",
+ "name": "E-Dub \u00b7 Ecchi & More (English Dub)",
+ "description": "English-dubbed anime catalogs: ecchi (incl. hentai), horror, psychological & thriller, dark fantasy, retro pre-2000, cyberpunk & post-apocalyptic, seinen. Built from anime-offline-database tags and the MAL-Dubs list; refreshed monthly. Needs the Anime Kitsu addon for detail pages.",
  "resources": [
   "catalog"
  ],
@@ -29,7 +29,152 @@
       "A-Z",
       "TV",
       "Movies",
-      "Hentai",
+      "OVA-ONA",
+      "Harem",
+      "Isekai",
+      "Horror",
+      "Short",
+      "Hentai"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "horror",
+   "name": "Horror \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA",
+      "Body-horror",
+      "Cosmic-horror",
+      "Gore"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "psych-thriller",
+   "name": "Psychological & Thriller \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA",
+      "Psychological",
+      "Thriller"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "dark-fantasy",
+   "name": "Dark Fantasy \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "retro",
+   "name": "Retro Dubs (pre-2000)",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA",
+      "1960s-80s",
+      "1990s"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "cyber-apoc",
+   "name": "Cyberpunk & Post-Apocalyptic \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA",
+      "Cyberpunk",
+      "Post-apocalyptic"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "seinen",
+   "name": "Seinen \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
       "OVA-ONA"
      ]
     },
