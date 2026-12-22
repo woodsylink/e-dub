@@ -67,26 +67,24 @@ short = lambda i: i["_type"] == "TV" and 0 < i["_eps"] <= 13
 # Hand-picked, not tag-driven: heavy fan service / nudity with adult casts only. The source's
 # "adult cast" tags are unreliable (e.g. Burn Up W/Excess carry one but have a 16-year-old lead),
 # so check the characters' ages before adding a Kitsu ID here.
+# Checked and left out: Mnemosyne, Compiler, Plus-Sized Elf, Mezzo DSA, Peter Grill, Bikini Warriors,
+# Ghost Talker's Daydream, Dirty Pair Flash, Burn Up W/Excess/Scramble.
 FAN_SERVICE = {f"kitsu:{n}" for n in (
     1423,   # 009-1
     1201,   # AD Police
     333,    # AIKa (not R-16 / Zero)
     4318,   # Abunai Sisters: Koko & Mika
     689,    # Burn Up! (1991 only)
-    2734,   # Compiler
-    4005,   # Compiler Festa
     1034,   # Crying Freeman
     1616,   # Dirty Pair: The Movie
-    48423,  # Elf-san wa Yaserarenai.
-    49034,  # Elf-san wa Yaserarenai.: Hami Niku no Shima/Calorie Lovers
     1580,   # Golgo 13 (1983)
     1581,   # Golgo 13: Queen Bee
+    1032,   # Dominion (1988)
     3328,   # Junk Boy
     572,    # Juubee Ninpuuchou (Ninja Scroll)
     3017,   # Mad Bull 34
     1691,   # Midnight Eye: Gokuu
     1692,   # Midnight Eye: Gokuu II
-    2946,   # Mnemosyne
     579,    # Mouse
     288,    # Najica Dengeki Sakusen
     1205,   # Parasite Dolls
@@ -94,6 +92,8 @@ FAN_SERVICE = {f"kitsu:{n}" for n in (
     42018,  # Rinshi!! Ekoda-chan
     2460,   # Sanctuary
     992,    # Youjuu Toshi (Wicked City)
+    7807,   # Yume de Aetara (OVA)
+    648,   # Yume de Aetara (TV)
 )}
 
 # id, name, include-test, extra filters {label: test}
