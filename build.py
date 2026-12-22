@@ -64,11 +64,45 @@ has = lambda *t: (lambda i: bool(i["_tags"] & set(t)))
 no_hentai = lambda i: "hentai" not in i["_tags"]
 short = lambda i: i["_type"] == "TV" and 0 < i["_eps"] <= 13
 
+# Hand-picked, not tag-driven: heavy fan service / nudity with adult casts only. The source's
+# "adult cast" tags are unreliable (e.g. Burn Up W/Excess carry one but have a 16-year-old lead),
+# so check the characters' ages before adding a Kitsu ID here.
+FAN_SERVICE = {f"kitsu:{n}" for n in (
+    1423,   # 009-1
+    1201,   # AD Police
+    333,    # AIKa (not R-16 / Zero)
+    4318,   # Abunai Sisters: Koko & Mika
+    689,    # Burn Up! (1991 only)
+    2734,   # Compiler
+    4005,   # Compiler Festa
+    1034,   # Crying Freeman
+    1616,   # Dirty Pair: The Movie
+    48423,  # Elf-san wa Yaserarenai.
+    49034,  # Elf-san wa Yaserarenai.: Hami Niku no Shima/Calorie Lovers
+    1580,   # Golgo 13 (1983)
+    1581,   # Golgo 13: Queen Bee
+    3328,   # Junk Boy
+    572,    # Juubee Ninpuuchou (Ninja Scroll)
+    3017,   # Mad Bull 34
+    1691,   # Midnight Eye: Gokuu
+    1692,   # Midnight Eye: Gokuu II
+    2946,   # Mnemosyne
+    579,    # Mouse
+    288,    # Najica Dengeki Sakusen
+    1205,   # Parasite Dolls
+    129,    # Re: Cutie Honey
+    42018,  # Rinshi!! Ekoda-chan
+    2460,   # Sanctuary
+    992,    # Youjuu Toshi (Wicked City)
+)}
+
 # id, name, include-test, extra filters {label: test}
 CATALOGS = [
     ("e-dub", "Ecchi · English Dub", has("ecchi"),
      {"Harem": has("harem"), "Isekai": has("isekai"), "Horror": has("horror"),
       "Short": short, "Hentai": has("hentai")}),
+    ("fan-service", "Fan Service & Nudity · English Dub",
+     lambda i: i["id"] in FAN_SERVICE and no_hentai(i), {}),
     ("horror", "Horror · English Dub", lambda i: has("horror")(i) and no_hentai(i),
      {"Body-horror": has("body horror"), "Cosmic-horror": has("cosmic horror"), "Gore": has("gore")}),
     ("psych-thriller", "Psychological & Thriller · English Dub",
@@ -127,9 +161,9 @@ for cid, name, test, extra in CATALOGS:
 
 manifest = {
     "id": "nz.woodsylink.e-dub",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "name": "E-Dub · Ecchi & More (English Dub)",
-    "description": "English-dubbed anime catalogs: ecchi (incl. hentai), horror, psychological & thriller, "
+    "description": "English-dubbed anime catalogs: ecchi (incl. hentai), fan service & nudity, horror, psychological & thriller, "
                    "dark fantasy, retro pre-2000, cyberpunk & post-apocalyptic, seinen. "
                    "Built from anime-offline-database tags and the MAL-Dubs list; refreshed monthly. "
                    "Needs the Anime Kitsu addon for detail pages.",

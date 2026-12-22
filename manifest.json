@@ -1,8 +1,8 @@
 {
  "id": "nz.woodsylink.e-dub",
- "version": "1.1.0",
+ "version": "1.2.0",
  "name": "E-Dub \u00b7 Ecchi & More (English Dub)",
- "description": "English-dubbed anime catalogs: ecchi (incl. hentai), horror, psychological & thriller, dark fantasy, retro pre-2000, cyberpunk & post-apocalyptic, seinen. Built from anime-offline-database tags and the MAL-Dubs list; refreshed monthly. Needs the Anime Kitsu addon for detail pages.",
+ "description": "English-dubbed anime catalogs: ecchi (incl. hentai), fan service & nudity, horror, psychological & thriller, dark fantasy, retro pre-2000, cyberpunk & post-apocalyptic, seinen. Built from anime-offline-database tags and the MAL-Dubs list; refreshed monthly. Needs the Anime Kitsu addon for detail pages.",
  "resources": [
   "catalog"
  ],
@@ -35,6 +35,28 @@
       "Horror",
       "Short",
       "Hentai"
+     ]
+    },
+    {
+     "name": "skip"
+    }
+   ]
+  },
+  {
+   "type": "anime",
+   "id": "fan-service",
+   "name": "Fan Service & Nudity \u00b7 English Dub",
+   "extra": [
+    {
+     "name": "genre",
+     "options": [
+      "Top-rated",
+      "Newest",
+      "Oldest",
+      "A-Z",
+      "TV",
+      "Movies",
+      "OVA-ONA"
      ]
     },
     {
